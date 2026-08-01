@@ -45,4 +45,20 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function documentRequests()
+    {
+        return $this->hasMany(DocumentRequest::class, 'pemohon_id');
+    }
+
+    public function approvals()
+    {
+        return $this->hasMany(Approval::class, 'penilai_id');
+    }
+
+    public function approvalLogs()
+    {
+        return $this->hasMany(ApprovalLog::class);
+    }
+
 }
